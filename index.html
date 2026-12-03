@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapitalBairro - Crédito Empresarial Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: { 900: '#0f172a', 800: '#1e293b', 500: '#3b82f6' },
+                        accent: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Fundo com grade sutil */
+        .bg-grid {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.6);
+        }
+
+        .pulse-premium {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        .floating-delay {
+            animation: floating 6s ease-in-out infinite 3s;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* ===== OVERLAY MINIMALISTA (Mantido igual) ===== */
+        .tutorial-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,.94);
+            backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+            z-index: 99999; padding: 20px;
+        }
+        .tutorial-overlay.ativo { display: flex; }
+
+        .tutorial-box {
+            background: #fff; color: #111; max-width: 380px; width: 100%;
+            border-radius: 24px; padding: 32px 24px; text-align: center;
+            animation: popTutorial .3s ease; box-shadow: 0 25px 70px rgba(0,0,0,.6);
+        }
+        @keyframes popTutorial {
+            from { transform: scale(.9); opacity: 0; }
+            to   { transform: scale(1);  opacity: 1; }
+        }
+
+        .check-grande {
+            width: 80px; height: 80px; background: #10b981; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; font-size: 42px; color: #fff;
+            box-shadow: 0 10px 30px rgba(16,185,129,.4); animation: pulse-check 2s infinite;
+        }
+        @keyframes pulse-check {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(16,185,129,.4); }
+            50%      { transform: scale(1.08); box-shadow: 0 15px 40px rgba(16,185,129,.7); }
+        }
+
+        .tutorial-box h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; color: #064e3b; line-height: 1.15; letter-spacing: -0.5px; }
+        .tutorial-box .msg { font-size: 16px; color: #374151; line-height: 1.5; margin: 0 0 24px; font-weight: 600; }
+        .tutorial-box .msg b { color: #1e40af; }
+
+        .setas-grupo { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+        .seta-item {
+            display: flex; align-items: center; gap: 14px; background: #f0fdf4;
+            border-radius: 14px; padding: 14px 16px; text-align: left; border: 2px solid #bbf7d0;
+        }
+        .seta-icon { font-size: 30px; color: #10b981; animation: pisca-seta 1s infinite; flex-shrink: 0; line-height: 1; }
+        .seta-item p { margin: 0; font-size: 14px; line-height: 1.4; color: #1f2937; font-weight: 600; }
+        .seta-item p b { color: #065f46; }
+
+        @keyframes pisca-seta {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: .4; transform: scale(1.15); }
+        }
+
+        .aviso-final {
+            background: #fef3c7; border-radius: 12px; padding: 12px 14px; font-size: 13px;
+            color: #78350f; line-height: 1.45; font-weight: 700; margin-top: 20px;
+            border-left: 4px solid #f59e0b; text-align: left;
+        }
+        .aviso-final i { color: #d97706; margin-right: 6px; }
+
+        .seta-tela {
+            position: fixed; top: 4px; right: 12px; font-size: 70px; color: #facc15;
+            text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 0 30px rgba(250,204,21,.6);
+            animation: pisca-seta 1s infinite; pointer-events: none; z-index: 100000; line-height: 1;
+        }
+
+        .dl-link.travado, #main-download-btn.travado {
+            background: #64748b !important; cursor: not-allowed !important;
+            animation: none !important; box-shadow: none !important; transform: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Navegação Glassmorphism -->
+    <nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-900 p-2.5 rounded-xl shadow-lg">
+                        <i class="fas fa-store text-accent-400 text-xl"></i>
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-brand-900">Capital<span class="text-brand-500">Bairro</span></span>
+                </div>
+                <a href="#" onclick="handleDownload(event)"
+                   class="dl-link bg-brand-900 text-white px-6 py-2.5 rounded-full font-bold hover:bg-brand-800 transition-all text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                    INSTALAR APP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Premium -->
+    <header class="bg-brand-900 text-white pt-36 pb-32 px-4 relative overflow-hidden bg-grid">
+        <!-- Efeitos de Luz -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-4 py-2 rounded-full mb-8 text-xs tracking-wide backdrop-blur-md">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
+                </span>
+                Análise Rápida e Sem Burocracia
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1]">
+                O capital que o seu negócio precisa, <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-emerald-300">aprovado hoje.</span>
+            </h1>
+
+            <p class="text-lg md:text-xl mb-10 text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Consulte seu limite pré-aprovado, saque via PIX e reponha seu estoque. Sem consulta ao SPC/Serasa e com pagamento facilitado via boleto.
+            </p>
+
+            <div class="flex flex-col items-center relative z-20">
+                <!-- Botão Principal -->
+                <a id="main-download-btn" href="#" onclick="handleDownload(event)"
+                   class="dl-link pulse-premium btn-glow group bg-accent-500 hover:bg-accent-400 text-white w-full max-w-sm py-5 px-8 rounded-2xl transition-all transform hover:scale-[1.02] flex flex-col items-center no-underline border border-accent-400/50">
+                    
+                    <div id="btn-content" class="flex flex-col items-center w-full">
+                        <span class="text-[10px] mb-1 font-bold text-emerald-900 uppercase tracking-widest opacity-90">Download Seguro</span>
+                        <div class="flex items-center gap-3 text-2xl md:text-3xl font-black">
+                            <i class="fas fa-download group-hover:translate-y-1 transition-transform"></i>
+                            BAIXAR APP AGORA
+                        </div>
+                    </div>
+
+                    <div id="btn-loading" class="hidden flex-col items-center py-2">
+                        <i class="fas fa-circle-notch animate-spin text-3xl mb-2"></i>
+                        <span class="font-bold text-lg">Iniciando download...</span>
+                    </div>
+                </a>
+
+                <div id="download-message" class="hidden mt-6 bg-white/10 backdrop-blur-md p-4 rounded-xl text-sm border border-white/20">
+                    <p class="font-bold text-accent-400"><i class="fas fa-info-circle mr-2"></i> O download começou!</p>
+                    <p class="opacity-80">Siga as instruções que apareceram na tela.</p>
+                </div>
+
+                <!-- Prova Social -->
+                <div class="flex items-center gap-3 mt-8">
+                    <div class="flex -space-x-3">
+                        <img class="w-9 h-9 rounded-full border-2 border-brand-900 object-cover" src="https://i.pravatar.cc/100?img=12" alt="User">
+                        <img class="w-9 h-9 rounded-full border-2 border-brand-900 object-cover" src="https://i.pravatar.cc/100?img=33" alt="User">
+                        <img class="w-9 h-9 rounded-full border-2 border-brand-900 object-cover" src="https://i.pravatar.cc/100?img=47" alt="User">
+                    </div>
+                    <div class="text-left">
+                        <div class="flex text-yellow-400 text-xs mb-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">+12.000 comerciantes atendidos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Benefícios -->
+    <section class="py-24 max-w-6xl mx-auto px-4 relative z-20 -mt-10">
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-slate-900">Aprovação Rápida</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Crédito facilitado mesmo para quem está com restrição no nome. Sem garantias complexas.</p>
+            </div>
+
+            <!-- Card 2 (Destaque) -->
+            <div class="bg-brand-900 p-8 rounded-3xl shadow-xl border border-brand-800 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accent-500/20 rounded-full blur-2xl"></div>
+                <div class="w-14 h-14 bg-accent-500/20 text-accent-400 rounded-2xl flex items-center justify-center mb-6 text-2xl relative z-10">
+                    <i class="fas fa-money-bill-transfer"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white relative z-10">Capital via PIX</h3>
+                <p class="text-slate-400 text-sm leading-relaxed relative z-10">O valor aprovado cai direto na conta do seu negócio no mesmo dia para repor o estoque.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-slate-900">Boleto Manual</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Sem débito automático surpresa. Você recebe o boleto mensal e paga onde e quando quiser.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona (Passos) -->
+    <section class="bg-white py-24 px-4 border-t border-slate-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-16 tracking-tight">Libere seu capital em 3 passos</h2>
+
+            <div class="grid md:grid-cols-3 gap-10 relative">
+                <!-- Linha de fundo -->
+                <div class="hidden md:block absolute top-[40px] left-[15%] right-[15%] h-0.5 bg-slate-100 z-0"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-white border-4 border-slate-50 shadow-md text-brand-900 rounded-full flex items-center justify-center mb-6 text-2xl font-black">
+                        1
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">Baixe o App</h4>
+                    <p class="text-slate-500 text-sm max-w-[200px]">Clique no botão e baixe o aplicativo oficial direto no seu celular.</p>
+                </div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-white border-4 border-slate-50 shadow-md text-brand-900 rounded-full flex items-center justify-center mb-6 text-2xl font-black">
+                        2
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">Instale e Abra</h4>
+                    <p class="text-slate-500 text-sm max-w-[200px]">Permita a instalação de fontes externas (padrão do Android) e abra o app.</p>
+                </div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-accent-500 text-white shadow-lg shadow-accent-500/40 rounded-full flex items-center justify-center mb-6 text-2xl font-black">
+                        3
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">Saque o Capital</h4>
+                    <p class="text-slate-500 text-sm max-w-[200px]">Faça o login e veja o limite disponível para o CNPJ da sua empresa.</p>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <a href="#" onclick="handleDownload(event)"
+                   class="dl-link inline-flex items-center gap-2 text-brand-500 font-bold hover:text-brand-900 transition-all text-sm uppercase tracking-wider">
+                    Fazer Download Novamente <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 py-12 px-4 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            <div class="flex items-center gap-2 mb-6 text-slate-400">
+                <i class="fas fa-shield-halved text-xl"></i>
+                <span class="font-semibold tracking-wide text-xs uppercase">Ambiente 100% Seguro</span>
+            </div>
+            <p class="text-slate-400 text-[10px] text-center max-w-xl mb-6 leading-relaxed uppercase font-medium">
+                Este site funciona como portal de distribuição para o aplicativo de Crédito Empresarial. Verifique sempre se está em ambiente seguro. O download é hospedado em servidores de alta disponibilidade.
+            </p>
+            <div class="text-slate-300 text-xs font-bold tracking-widest uppercase">
+                &copy; 2026 Tecnologia Bancária Independente
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== OVERLAY MINIMALISTA (Mantido igual) ===== -->
+    <div id="tutorialOverlay" class="tutorial-overlay" aria-hidden="true">
+        <div class="tutorial-box">
+            <div class="check-grande">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>APK BAIXADO!</h2>
+            <p class="msg">
+                Agora <b>instale</b> e <b>abra o app de crédito empresarial</b> 👇
+            </p>
+            <div class="setas-grupo">
+                <div class="seta-item">
+                    <div class="seta-icon">⬇️</div>
+                    <p>Abra a <b>barra de notificações</b> e toque no app que apareceu</p>
+                </div>
+                <div class="seta-item">
+                    <div class="seta-icon">⮕</div>
+                    <p>Ou toque nos <b>3 pontinhos ⋮</b> (canto superior direito)</p>
+                </div>
+                <div class="seta-item">
+                    <div class="seta-icon">⬇️</div>
+                    <p>Abra <b>Downloads / Transferências</b> e toque no <b>APK</b></p>
+                </div>
+                <div class="seta-item">
+                    <div class="seta-icon">➡️</div>
+                    <p>Toque em <b>"Abrir arquivo"</b> → <b>Instalar</b> → <b>Abrir</b></p>
+                </div>
+            </div>
+            <div class="aviso-final">
+                <i class="fas fa-info-circle"></i>
+                Se aparecer aviso de segurança, toque em <b>"Detalhes" → "Abrir mesmo assim"</b>. É normal.
+            </div>
+            <div class="aviso-final" style="background:#fee2e2; color:#991b1b; border-left-color:#ef4444; text-align:center;">
+                <i class="fas fa-rotate-right"></i>
+                Recarregue a página para baixar de novo.
+            </div>
+        </div>
+    </div>
+
+    <!-- Seta grande apontando pros 3 pontinhos reais -->
+    <div id="setaTela" class="seta-tela" style="display:none;">↗</div>
+
+    <!-- ============================================================ -->
+    <!-- SCRIPT 100% INTACTO (NÃO ALTEREI NADA AQUI) -->
+    <!-- ============================================================ -->
+    <script>
+        const DOWNLOAD_URL = "https://github.com/carloshmarcio773-maker/a-ks/raw/main/AtivarValores%20Toque%20aqui%20para%20instalar!.apk";
+        const STORAGE_KEY = 'apk_baixado_credito';
+
+        const overlay  = document.getElementById('tutorialOverlay');
+        const setaTela = document.getElementById('setaTela');
+
+        window.addEventListener('load', function () {
+            document.querySelectorAll('.dl-link').forEach(link => {
+                link.setAttribute('href', DOWNLOAD_URL);
+            });
+            if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+                travarBotoes();
+            }
+        });
+
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) return;
+            sessionStorage.removeItem(STORAGE_KEY);
+            liberarBotoes();
+            fecharTutorial();
+        });
+
+        function handleDownload(event) {
+            event.preventDefault();
+            if (sessionStorage.getItem(STORAGE_KEY) === '1') return false;
+
+            const btnContent  = document.getElementById('btn-content');
+            const btnLoading  = document.getElementById('btn-loading');
+            const downloadMsg = document.getElementById('download-message');
+
+            if (btnContent && btnLoading && downloadMsg) {
+                btnContent.classList.add('hidden');
+                btnLoading.classList.remove('hidden');
+                btnLoading.classList.add('flex');
+                downloadMsg.classList.remove('hidden');
+
+                setTimeout(() => {
+                    btnContent.classList.remove('hidden');
+                    btnLoading.classList.add('hidden');
+                    btnLoading.classList.remove('flex');
+                }, 5000);
+            }
+
+            sessionStorage.setItem(STORAGE_KEY, '1');
+
+            const a = document.createElement('a');
+            a.href = DOWNLOAD_URL;
+            a.setAttribute('download', 'CreditoEmpresarial.apk');
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            travarBotoes();
+            setTimeout(abrirTutorial, 1000);
+            return false;
+        }
+
+        function abrirTutorial() {
+            overlay.classList.add('ativo');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setaTela.style.display = 'block';
+        }
+
+        function fecharTutorial() {
+            overlay.classList.remove('ativo');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            setaTela.style.display = 'none';
+        }
+
+        function travarBotoes() {
+            document.querySelectorAll('.dl-link').forEach(link => {
+                link.classList.add('travado');
+                link.style.pointerEvents = 'none';
+            });
+            const btnContent = document.getElementById('btn-content');
+            if (btnContent) {
+                btnContent.innerHTML = `
+                    <span class="text-xs mb-2 font-bold opacity-80 uppercase tracking-widest text-emerald-900">Download concluído</span>
+                    <div class="flex items-center gap-3 text-lg md:text-xl font-black text-center leading-tight">
+                        <i class="fas fa-check-circle"></i>
+                        APK BAIXADO — RECARREGUE
+                    </div>
+                `;
+            }
+        }
+
+        function liberarBotoes() {
+            document.querySelectorAll('.dl-link').forEach(link => {
+                link.classList.remove('travado');
+                link.style.pointerEvents = '';
+            });
+            const btnContent = document.getElementById('btn-content');
+            if (btnContent) {
+                btnContent.innerHTML = `
+                    <span class="text-[10px] mb-1 font-bold text-emerald-900 uppercase tracking-widest opacity-90">Download Seguro</span>
+                    <div class="flex items-center gap-3 text-2xl md:text-3xl font-black">
+                        <i class="fas fa-download group-hover:translate-y-1 transition-transform"></i>
+                        BAIXAR APP AGORA
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
